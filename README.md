@@ -1,216 +1,372 @@
-# Playwright Automation Project (UI + API)
+# Playwright QA Automation Portfolio
 
-![Playwright Tests](https://github.com/MiroslavGeorgievv/playwright-qa-portfolio/actions/workflows/playwright.yml/badge.svg)
+A practical QA Automation portfolio project built with JavaScript and Playwright Test.
+
+The project demonstrates UI end-to-end testing, REST API testing, Page Object Model architecture, test design, debugging, reporting, and Continuous Integration with GitHub Actions.
+
+The goal is to demonstrate practical QA Automation skills through a structured, maintainable, and continuously tested project.
 
 ---
 
-## 📌 Project Overview
-This is a personal QA Automation project built with Playwright and JavaScript.
+## Project Overview
 
-The project demonstrates **real-world test automation practices**, including:
-- UI (E2E) tests
-- API tests
+This project automates two separate applications:
+
+| Testing Layer | Application | Purpose |
+|---|---|---|
+| UI / E2E | SauceDemo | Browser-based functional testing |
+| API | ReqRes | REST API testing |
+
+The project demonstrates:
+
+- UI end-to-end automation
+- Positive and negative test scenarios
+- Page Object Model (POM)
 - Data-driven testing
-- CI with GitHub Actions
-- Handling unstable external systems
+- REST API testing
+- Test isolation and independent execution
+- Cross-browser configuration
+- Debugging and failure analysis
+- HTML reports and test artifacts
+- GitHub Actions CI pipeline
+- AI-assisted QA documentation
 
 ---
 
-## 🧪 Test Coverage
+## Test Coverage
 
-### UI Tests
-- SauceDemo login scenarios
-- Positive and negative cases
-- End-to-end user flow validation
+### UI Tests – SauceDemo
 
-### API Tests
-- ReqRes demo API
-- Login happy-path and negative scenarios
-- Data-driven invalid payload tests
+UI tests are located in:
+
+`tests/e2e/saucedemo/`
+
+Current coverage includes:
+
+**Authentication**
+- Successful login with valid credentials
+- Unsuccessful login with invalid credentials
+- Missing username or password
+- Negative authentication scenarios
+- Authentication state and access control
+
+**Shopping Cart**
+- Adding products to the cart
+- Viewing the shopping cart
+- Removing products
+- Validating the cart badge count
+- Adding multiple products
+- Data-driven product scenarios
+
+### API Tests – ReqRes
+
+API tests are located in:
+
+`tests/api/reqres/`
+
+Current coverage includes:
+
+**Authentication**
+- Successful login
+- Missing password
+- Missing email
+- Empty request body
+
+**User Operations**
+- Creating a user
+- Updating a user with PUT
+- Partially updating a user with PATCH
+- Deleting a user
+- Requesting a non-existing user
+
+API assertions validate relevant HTTP status codes, response headers, response body properties, and expected behavior.
 
 ---
 
-## 📂 Project Structure
+## Project Structure
 
-~~~text
-ai/
-├── failure-analysis.md              # AI-assisted failure analysis
-├── generate-playwright-tests.md     # AI prompts for Playwright test generation
-└── generate-test-cases.md           # AI-assisted test case generation
-
-pages/
-├── LoginPage.js                     # Page Object Model – Login page
-└── InventoryPage.js                 # Page Object Model – Inventory page
-
-tests/
-├── e2e/
-│   └── saucedemo/
-│       ├── login.spec.js            # UI login tests
-│       └── add-to-cart.spec.js      # UI add-to-cart tests
+```text
+playwright-qa-portfolio/
 │
-├── api/
-│   ├── reqres/
-│   │   └── login.api.spec.js        # ReqRes demo API tests
+├── ai/
+│   ├── failure-analysis.md
+│   ├── generate-playwright-tests.md
+│   └── generate-test-cases.md
+│
+├── pages/
+│   ├── LoginPage.js
+│   └── InventoryPage.js
+│
+├── tests/
+│   ├── e2e/
+│   │   └── saucedemo/
+│   │       ├── login.spec.js
+│   │       └── add-to-cart.spec.js
 │   │
-│   └── saucedemo/
-│       ├── login.api.spec.js        # SauceDemo API login tests
-│       └── saucedemo.api.spec.js    # SauceDemo API tests
+│   └── api/
+│       └── reqres/
+│           ├── login.api.spec.js
+│           └── users.api.spec.js
 │
-.github/
-└── workflows/
-    └── playwright.yml               # GitHub Actions CI configuration
+├── .github/
+│   └── workflows/
+│       └── playwright.yml
+│
+├── playwright.config.js
+├── package.json
+├── package-lock.json
+└── README.md
+```
 
-playwright.config.js                 # Playwright configuration
-package.json                          # Project dependencies and scripts
-README.md                             # Project documentation
-~~~
+### Folder Responsibilities
 
-### Folder responsibilities
+**ai/**
 
-- **ai/**  
-  Contains AI-assisted documentation and prompts used for test case generation, test analysis, and automation planning.
+Contains AI-assisted QA documentation and prompts for:
 
-- **pages/**  
-  Implements the Page Object Model (POM) to separate UI locators and actions from test logic.
+- Test case generation
+- Playwright test generation
+- Automated test failure analysis
 
-- **tests/e2e/**  
-  End-to-end UI tests validating real user flows in SauceDemo.
+**pages/**
 
-- **tests/api/**  
-  API tests grouped by target system to keep responsibilities clear and scalable.
+Contains Page Object classes that encapsulate page-specific locators and reusable UI actions.
 
-- **.github/workflows/**  
-  CI pipeline that runs Playwright tests on every push and pull request.
+**tests/e2e/**
+
+Contains browser-based end-to-end tests for SauceDemo.
+
+**tests/api/**
+
+Contains REST API tests for ReqRes, separated from UI automation.
+
+**.github/workflows/**
+
+Contains the GitHub Actions workflow responsible for automated test execution and CI reporting.
 
 ---
 
-## ▶️ How to Run the Tests
+## Technology Stack
 
-### Run all tests
-~~~bash
+| Technology | Purpose |
+|---|---|
+| JavaScript | Programming language |
+| Node.js | JavaScript runtime |
+| Playwright Test | UI and API automation |
+| Page Object Model | Test architecture |
+| Git | Version control |
+| GitHub | Source code repository |
+| GitHub Actions | Continuous Integration |
+
+---
+
+## Installation and Setup
+
+### Prerequisites
+
+- Node.js 22
+- npm
+- Git
+
+### Clone the repository
+
+```bash
+git clone https://github.com/MiroslavGeorgievv/playwright-qa-portfolio.git
+```
+
+Navigate to the project directory:
+
+```bash
+cd playwright-qa-portfolio
+```
+
+### Install dependencies
+
+```bash
+npm ci
+```
+
+### Install Playwright browsers
+
+```bash
+npx playwright install
+```
+
+---
+
+## Running Tests
+
+### Run the complete test suite
+
+```bash
 npx playwright test
-~~~
+```
 
-### Run tests with Playwright UI
-~~~bash
-npx playwright test --ui
-~~~
+Runs tests using the projects configured in `playwright.config.js`.
 
 ### Run UI tests only
-~~~bash
+
+```bash
 npx playwright test tests/e2e
-~~~
+```
 
 ### Run API tests only
-~~~bash
-npx playwright test tests/api
-~~~
+
+```bash
+npx playwright test tests/api --project=chromium
+```
+
+The Chromium project is selected to avoid repeating API tests across the configured browser projects.
+
+### Run a specific UI test file
+
+```bash
+npx playwright test tests/e2e/saucedemo/login.spec.js --project=chromium
+```
 
 ### Run tests in headed mode
-~~~bash
+
+```bash
 npx playwright test --headed
-~~~
+```
+
+### Run tests with Playwright UI Mode
+
+```bash
+npx playwright test --ui
+```
 
 ---
 
-## 🏷 Test Tagging
+## Test Tagging
 
-Tests are tagged for selective execution.
+Tags allow selective execution of test scenarios.
 
 ### Run smoke tests
-~~~bash
+
+```bash
 npx playwright test --grep "@smoke"
-~~~
+```
 
 ### Run regression tests
-~~~bash
+
+```bash
 npx playwright test --grep "@regression"
-~~~
+```
+
+### Run API tests by tag
+
+```bash
+npx playwright test --grep "@api"
+```
 
 ---
 
-## 📊 Test Reports
+## Test Reports and Artifacts
 
-After execution, an HTML report is generated:
+The project uses Playwright's HTML reporter.
 
-~~~bash
+After test execution, open the report with:
+
+```bash
 npx playwright show-report
-~~~
+```
 
-In CI, the report is uploaded as a **GitHub Actions artifact**.
+The Playwright configuration also captures failure evidence:
 
----
+- Screenshots on failure
+- Videos retained on failure
+- Traces retained on failure
 
-## ⚠️ Known Limitations (Important)
+These artifacts help investigate failed tests, identify root causes, and debug unstable behavior.
 
-### ReqRes API behavior
-
-ReqRes is a **public demo API**, not a production backend.
-
-Because of this:
-
-- Valid login requests may return **403 Forbidden** instead of **200**
-- Invalid payloads may return **403** instead of **400**
-- This is likely caused by **rate limiting** or **anti-bot protection**
-
-### How this is handled
-
-- Tests allow both **expected and blocked responses**
-- Known limitations are documented using **Playwright annotations**
-- Assertions are written **defensively** to avoid flaky tests
-
-This reflects **real-world QA decision making** when dealing with external systems.
+In GitHub Actions, HTML reports and test artifacts are uploaded and can be downloaded from the workflow run.
 
 ---
 
-## 🧠 QA Decisions & Best Practices
+## Continuous Integration – GitHub Actions
 
-- ✅ Test stability is prioritized over ideal expectations
-- ✅ External system behavior is documented, not hidden
-- ✅ API and UI tests are clearly separated
-- ✅ Data-driven testing reduces duplication
-- ✅ CI validates every push and pull request
-- ✅ Failures are intentional and visible
+The project uses GitHub Actions to execute automated tests.
 
----
+The workflow is located at:
 
-## 🔄 CI / GitHub Actions
+`.github/workflows/playwright.yml`
 
-- CI runs automatically on:
-  - `push`
-  - `pull_request`
-- Tests run in headless mode
-- Pipeline fails on any test failure
-- HTML report is stored as an artifact
+The pipeline contains separate jobs for:
 
-This ensures **continuous quality feedback**.
+**API Tests**
+- Sets up the Node.js environment
+- Installs project dependencies
+- Executes ReqRes API tests
 
----
+**UI Tests**
+- Sets up the Node.js environment
+- Installs project dependencies and Playwright browsers
+- Executes SauceDemo UI tests
 
-## 🛠 Tech Stack
+The workflow also uploads reports and test artifacts, including when a job fails.
 
-- Playwright
-- JavaScript
-- Node.js
-- GitHub Actions
-- Page Object Model (POM)
+The pipeline runs automatically on configured push and pull request events.
+
+This provides continuous feedback about the health of the automated test suite.
 
 ---
 
-## 🤖 AI Usage in the Project
+## QA Automation Practices Demonstrated
 
-AI is used as a **supporting QA tool**, not as a replacement for human decision-making.
+The project demonstrates practical implementation of:
 
-AI is applied for:
-- Generating draft test scenarios
-- Comparing AI-generated tests with manually written tests
-- Assisting in test failure analysis by suggesting possible root causes
-- Improving test coverage and QA reasoning
-
-All AI prompts, outputs, and QA reviews are documented in the `ai/` folder.
+- Page Object Model
+- Reusable page methods
+- Reliable locator strategies
+- Positive and negative testing
+- Data-driven testing
+- API request and response validation
+- Test isolation
+- Asynchronous JavaScript with async/await
+- Playwright assertions and auto-waiting
+- Cross-browser test configuration
+- Failure analysis and debugging
+- HTML reporting and failure artifacts
+- CI execution with GitHub Actions
+- Test maintainability and refactoring
 
 ---
 
-## 👤 Author
+## AI-Assisted QA Documentation
+
+AI is used as a supporting tool for QA activities, not as a replacement for engineering judgment.
+
+The `ai/` directory contains three dedicated documents:
+
+| File | Purpose |
+|---|---|
+| `generate-test-cases.md` | Generating structured test scenarios |
+| `generate-playwright-tests.md` | Generating and maintaining Playwright tests |
+| `failure-analysis.md` | Analyzing test failures and identifying possible root causes |
+
+AI-generated suggestions and code must be reviewed against the actual application behavior and project implementation.
+
+The goal is to improve productivity while maintaining test reliability, correctness, and human control over engineering decisions.
+
+---
+
+## Future Improvements
+
+Potential areas for further development include:
+
+- Refactoring and improving existing Page Objects
+- Expanding UI test coverage
+- Improving API test coverage
+- Reducing flaky tests
+- Improving test data management
+- Enhancing CI reporting and artifact management
+- Further improving framework maintainability
+
+---
+
+## Author
+
 QA Engineer with 6+ years of experience in manual testing and growing expertise in QA Automation.
-Focused on reliable test automation, clean code practices, and modern QA workflows using AI as a productivity tool.
+
+Focused on reliable test automation, clean code practices, and modern QA workflows using Playwright and JavaScript.
