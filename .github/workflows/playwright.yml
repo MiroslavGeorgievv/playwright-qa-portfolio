@@ -1,3 +1,4 @@
+
 name: Playwright Tests
 
 on:
@@ -31,7 +32,14 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: playwright-api-report
-          path: playwright-report
+          path: playwright-report/
+
+      - name: Upload API Test Results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-api-test-results
+          path: test-results/
 
   ui-tests:
     name: UI (E2E) Tests
@@ -60,4 +68,11 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: playwright-ui-report
-          path: playwright-report
+          path: playwright-report/
+
+      - name: Upload UI Test Results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-ui-test-results
+          path: test-results/

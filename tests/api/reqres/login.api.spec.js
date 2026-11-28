@@ -1,5 +1,7 @@
 import { test, expect } from '@playwright/test';
 
+const API_URL = 'https://reqres.in/api/login';
+
 const invalidLoginCases = [
   {
     title: 'Missing password',
@@ -19,70 +21,52 @@ const invalidLoginCases = [
   }
 ];
 
+// Reusable API helper function
+async function login(request, credentials) {
+  return await request.post(API_URL, {
+    headers: {
+      'Content-Type': 'application/json',
+      'Accept': 'application/json'
+    },
+    data: credentials
+  });
+}
+
 test.describe('ReqRes Login API tests @api', () => {
 
-  test('Login fails when password is missing @regression', async ({ request }, testInfo) => {
-  testInfo.annotations.push({
-    type: 'known-issue',
-    description: 'ReqRes demo API returns 403 instead of 400 for invalid payloads due to anti-bot or gateway filtering.'
-  });
+  // Positive API test
+  test('Login succeeds with valid credentials @smoke', async ({ request }) => {
 
-  const response = await request.post('https://reqres.in/api/login', {
-    data: {
-      email: 'eve.holt@reqres.in'
-      // password missing
-    }
-  });
-
-  expect([400, 403]).toContain(response.status());
-
-  if (response.status() === 400) {
-    const body = await response.json();
-    expect(body.error).toBeTruthy();
-  }
-});
-
-
-  test('Login succeeds with valid credentials @smoke', async ({ request }, testInfo) => {
-  testInfo.annotations.push({
-    type: 'note',
-    description: 'ReqRes may return 403 due to rate limiting or anti-bot protection.'
-  });
-
-  const response = await request.post('https://reqres.in/api/login', {
-    data: {
+    const response = await login(request, {
       email: 'eve.holt@reqres.in',
       password: 'cityslicka'
-    }
-  });
+    });
 
-  expect([200, 403]).toContain(response.status());
+    expect(response.status()).toBe(200);
+    expect(response.headers()['content-type']).toContain('application/json');
 
-  if (response.status() === 200) {
     const body = await response.json();
-    expect(body.token).toBeTruthy();
-  }
-});
 
-invalidLoginCases.forEach(({ title, payload }) => {
-  test(`Login fails: ${title} @regression`, async ({ request }, testInfo) => {
-    testInfo.annotations.push({
-      type: 'known-issue',
-      description: 'ReqRes demo API may return 403 instead of 400 for invalid payloads.'
-    });
-
-    const response = await request.post('https://reqres.in/api/login', {
-      data: payload
-    });
-
-    expect([400, 403]).toContain(response.status());
-
-    if (response.status() === 400) {
-      const body = await response.json();
-      expect(body.error).toBeTruthy();
-    }
+    expect(body).toHaveProperty('token');
+    expect(typeof body.token).toBe('string');
+    expect(body.token.length).toBeGreaterThan(0);
   });
-});
 
+  // Negative API tests
+  for (const testCase of invalidLoginCases) {
+
+    test(`Login fails: ${testCase.title} @regression`, async ({ request }) => {
+
+      const response = await login(request, testCase.payload);
+
+      expect(response.status()).toBe(400);
+      expect(response.headers()['content-type']).toContain('application/json');
+
+      const body = await response.json();
+
+      expect(body.error).toBeTruthy();
+      expect(typeof body.error).toBe('string');
+    });
+  }
 
 });
